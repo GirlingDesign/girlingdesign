@@ -23,9 +23,10 @@ const PATH_PREFIX = '';
 const SITE = {
     name: 'AssetTFM',
     brandLine: 'Quality Service. Practical Solutions. Trusted Results.',
+    phone: '0422 757 775',
     logo: 'images/assettfm-logo.svg',
     // Business details: confirm exact public wording before launch (brief-domain.txt).
-    address: ['689 Canterbury Road', 'Surrey Hills VIC 3129'],
+    address: ['689 Canterbury Road', 'Surrey Hills VIC 3127'],
     legal: 'AssetTFM is a trading name of ASSETT FACILITIES MANAGEMENT PTY LTD. ABN 68 113 231 931.',
     contactNote: 'Contact AssetTFM through the website enquiry forms.',
     // Approved social URLs have not been supplied. Add { label, href, icon } entries here
@@ -61,7 +62,6 @@ const FOOTER_GROUPS = [
             ['Commercial', 'services-commercial.html'],
             ['Government', 'services-government.html'],
             ['Corporate', 'services-corporate.html'],
-            ['Public and Corporate Housing', 'services-housing.html'],
             ['Owners Corporation', 'services-owners-corporation.html']
         ]
     },
@@ -143,7 +143,8 @@ function renderHeader() {
     toggle.id = 'nav-toggle';
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-controls', 'main-navigation');
-    toggle.append(el('span', 'nav-toggle__label', 'Menu'), el('span', 'nav-toggle__bars'));
+    toggle.setAttribute('aria-label', 'Open navigation menu');
+    toggle.append(el('span', 'nav-toggle__bars'));
     toggle.lastChild.setAttribute('aria-hidden', 'true');
 
     const nav = el('nav', 'main-navigation');
@@ -165,6 +166,7 @@ function renderHeader() {
 
     function setOpen(open) {
         toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
         nav.classList.toggle('is-open', open);
     }
 
@@ -181,7 +183,16 @@ function renderHeader() {
         }
     });
 
-    inner.append(brand, toggle, nav);
+    const brandRow = el('div', 'site-header__brand-row');
+    brandRow.append(brand, toggle);
+
+    const phone = el('a', 'site-header__phone button button--phone', 'Call ' + SITE.phone);
+    phone.href = 'tel:0422757775';
+    phone.setAttribute('aria-label', 'Call AssetTFM on ' + SITE.phone);
+
+    const phoneBlock = el('div', 'site-header__phone-block');
+    phoneBlock.append(phone);
+    inner.append(brandRow, nav, phoneBlock);
     target.replaceChildren(inner);
 }
 
@@ -204,6 +215,12 @@ function renderFooter() {
     });
     about.append(address);
     about.append(brandParagraph('site-footer__contact', SITE.contactNote));
+    const phone = el('p', 'site-footer__phone');
+    phone.append(document.createTextNode('Phone: '));
+    const phoneLink = el('a', 'site-footer__phone-link', SITE.phone);
+    phoneLink.href = 'tel:0422757775';
+    phone.append(phoneLink);
+    about.append(phone);
     about.append(link('Start an enquiry', 'enquiries.html', 'site-footer__cta'));
 
     if (SITE.social.length > 0) {
