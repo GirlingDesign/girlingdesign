@@ -40,7 +40,8 @@ const AREAS = [
     { label: 'About', href: 'about.html', pages: ['about.html'] },
     { label: 'Services', href: 'services.html', prefix: 'services' },
     { label: 'Clients', href: 'clients.html', pages: ['clients.html'] },
-    { label: 'Photos', href: 'photos.html', pages: ['photos.html'] },
+    // Hidden for launch (photos.html still exists). Uncomment to bring the Photos link back.
+    // { label: 'Photos', href: 'photos.html', pages: ['photos.html'] },
     { label: 'Enquiries', href: 'enquiries.html', prefix: 'enquiries' }
 ];
 
@@ -50,8 +51,9 @@ const FOOTER_GROUPS = [
         links: [
             ['Home', 'index.html'],
             ['About', 'about.html'],
-            ['Clients', 'clients.html'],
-            ['Photos', 'photos.html']
+            ['Clients', 'clients.html']
+            // Hidden for launch. Uncomment (and add a comma after Clients above) to bring it back.
+            // ['Photos', 'photos.html']
         ]
     },
     {
